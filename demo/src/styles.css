@@ -1,0 +1,26 @@
+:root { --bg: #fafaf9; --fg: #18181b; --muted: #71717a; --line: #e4e4e7; --card: #fff; --accent: #18181b; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c0c0d; --fg: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --card: #151517; --accent: #f4f4f5; } }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.page { max-width: 1040px; margin: 0 auto; padding: 0 16px 96px; }
+.header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; }
+.logo { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.02em; }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+.hero { padding: 96px 0 72px; text-align: center; }
+.hero-title { font-size: 56px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.hero-sub { margin: 20px auto 0; max-width: 520px; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+.hero-actions { display: flex; gap: 12px; justify-content: center; margin-top: 32px; }
+.btn { height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: 600 15px/1 inherit; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.card.featured { border-color: var(--fg); }
+.card-name { font-size: 18px; font-weight: 600; }
+.card-price .amount { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; }
+.card-price .per { color: var(--muted); font-size: 14px; }
+.card-blurb { color: var(--muted); font-size: 15px; }
+.card-features { padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; flex: 1; }
+.card-features li::before { content: '✓  '; color: var(--muted); }
+.card .btn { margin-top: 12px; width: 100%; }
+.card.featured .btn { background: #db2777; border-color: #db2777; color: #fff; }

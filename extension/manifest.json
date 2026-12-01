@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tack",
+  "version": "0.1.0",
+  "description": "Pin notes to elements in your dev server and hand them to your coding agent.",
+  "permissions": ["scripting", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Tack: load on this tab" },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "http://[::1]/*",
+        "http://*.localhost/*",
+        "https://*.localhost/*",
+        "http://*.test/*",
+        "https://*.test/*"
+      ],
+      "js": ["load.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
